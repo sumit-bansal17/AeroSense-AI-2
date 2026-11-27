@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: aerosense
+      POSTGRES_PASSWORD: aerosense_local
+      POSTGRES_DB: aerosense
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - aerosense_pg:/var/lib/postgresql/data
+volumes:
+  aerosense_pg:

@@ -1,0 +1,512 @@
+{
+  "synthetic": true,
+  "seed": 47017,
+  "sampling_seconds": 10,
+  "records": 36000,
+  "flights": [
+    {
+      "flight_id": "flight_001",
+      "mission": "Indiranagar morning patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Morning",
+      "start": "2025-06-01T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 27.32,
+        "humidity_percent": 56.41
+      }
+    },
+    {
+      "flight_id": "flight_002",
+      "mission": "Peenya morning patrol",
+      "location": "Peenya",
+      "scenario": "Industrial",
+      "duty": "Morning",
+      "start": "2025-06-02T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 27.46,
+        "humidity_percent": 56.48
+      }
+    },
+    {
+      "flight_id": "flight_003",
+      "mission": "Silk Board morning patrol",
+      "location": "Silk Board",
+      "scenario": "Heavy traffic",
+      "duty": "Morning",
+      "start": "2025-06-03T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 23.79,
+        "humidity_percent": 60.56
+      }
+    },
+    {
+      "flight_id": "flight_004",
+      "mission": "Hesaraghatta morning patrol",
+      "location": "Hesaraghatta",
+      "scenario": "Agricultural",
+      "duty": "Morning",
+      "start": "2025-06-04T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 23.84,
+        "humidity_percent": 60.3
+      }
+    },
+    {
+      "flight_id": "flight_005",
+      "mission": "Cubbon Park morning patrol",
+      "location": "Cubbon Park",
+      "scenario": "Urban park",
+      "duty": "Morning",
+      "start": "2025-06-05T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 24.15,
+        "humidity_percent": 60.19
+      }
+    },
+    {
+      "flight_id": "flight_006",
+      "mission": "Indiranagar afternoon patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Afternoon",
+      "start": "2025-06-06T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 31.21,
+        "humidity_percent": 52.25
+      }
+    },
+    {
+      "flight_id": "flight_007",
+      "mission": "Peenya afternoon patrol",
+      "location": "Peenya",
+      "scenario": "Industrial",
+      "duty": "Afternoon",
+      "start": "2025-06-07T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 30.05,
+        "humidity_percent": 53.34
+      }
+    },
+    {
+      "flight_id": "flight_008",
+      "mission": "Silk Board afternoon patrol",
+      "location": "Silk Board",
+      "scenario": "Heavy traffic",
+      "duty": "Afternoon",
+      "start": "2025-06-08T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 34.91,
+        "humidity_percent": 48.14
+      }
+    },
+    {
+      "flight_id": "flight_009",
+      "mission": "Hesaraghatta afternoon patrol",
+      "location": "Hesaraghatta",
+      "scenario": "Agricultural",
+      "duty": "Afternoon",
+      "start": "2025-06-09T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 32.62,
+        "humidity_percent": 50.68
+      }
+    },
+    {
+      "flight_id": "flight_010",
+      "mission": "Cubbon Park afternoon patrol",
+      "location": "Cubbon Park",
+      "scenario": "Urban park",
+      "duty": "Afternoon",
+      "start": "2025-06-10T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 28.66,
+        "humidity_percent": 54.9
+      }
+    },
+    {
+      "flight_id": "flight_011",
+      "mission": "Indiranagar evening patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Evening",
+      "start": "2025-06-11T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 24.73,
+        "humidity_percent": 59.54
+      }
+    },
+    {
+      "flight_id": "flight_012",
+      "mission": "Peenya evening patrol",
+      "location": "Peenya",
+      "scenario": "Industrial",
+      "duty": "Evening",
+      "start": "2025-06-12T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 23.79,
+        "humidity_percent": 60.56
+      }
+    },
+    {
+      "flight_id": "flight_013",
+      "mission": "Silk Board evening patrol",
+      "location": "Silk Board",
+      "scenario": "Heavy traffic",
+      "duty": "Evening",
+      "start": "2025-06-13T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 25.61,
+        "humidity_percent": 58.32
+      }
+    },
+    {
+      "flight_id": "flight_014",
+      "mission": "Hesaraghatta evening patrol",
+      "location": "Hesaraghatta",
+      "scenario": "Agricultural",
+      "duty": "Evening",
+      "start": "2025-06-14T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 26.97,
+        "humidity_percent": 57.03
+      }
+    },
+    {
+      "flight_id": "flight_015",
+      "mission": "Cubbon Park evening patrol",
+      "location": "Cubbon Park",
+      "scenario": "Urban park",
+      "duty": "Evening",
+      "start": "2025-06-15T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 28.65,
+        "humidity_percent": 55.12
+      }
+    },
+    {
+      "flight_id": "flight_016",
+      "mission": "Indiranagar morning patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Morning",
+      "start": "2025-06-16T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 25.09,
+        "humidity_percent": 58.9
+      }
+    },
+    {
+      "flight_id": "flight_017",
+      "mission": "Peenya morning patrol",
+      "location": "Peenya",
+      "scenario": "Industrial",
+      "duty": "Morning",
+      "start": "2025-06-17T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 23.98,
+        "humidity_percent": 60.38
+      }
+    },
+    {
+      "flight_id": "flight_018",
+      "mission": "Silk Board morning patrol",
+      "location": "Silk Board",
+      "scenario": "Heavy traffic",
+      "duty": "Morning",
+      "start": "2025-06-18T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 24.66,
+        "humidity_percent": 59.59
+      }
+    },
+    {
+      "flight_id": "flight_019",
+      "mission": "Hesaraghatta morning patrol",
+      "location": "Hesaraghatta",
+      "scenario": "Agricultural",
+      "duty": "Morning",
+      "start": "2025-06-19T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 25.37,
+        "humidity_percent": 58.59
+      }
+    },
+    {
+      "flight_id": "flight_020",
+      "mission": "Cubbon Park morning patrol",
+      "location": "Cubbon Park",
+      "scenario": "Urban park",
+      "duty": "Morning",
+      "start": "2025-06-20T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 23.93,
+        "humidity_percent": 60.44
+      }
+    },
+    {
+      "flight_id": "flight_021",
+      "mission": "Indiranagar afternoon patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Afternoon",
+      "start": "2025-06-21T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 33.69,
+        "humidity_percent": 49.48
+      }
+    },
+    {
+      "flight_id": "flight_022",
+      "mission": "Peenya afternoon patrol",
+      "location": "Peenya",
+      "scenario": "Industrial",
+      "duty": "Afternoon",
+      "start": "2025-06-22T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 28.91,
+        "humidity_percent": 54.62
+      }
+    },
+    {
+      "flight_id": "flight_023",
+      "mission": "Silk Board afternoon patrol",
+      "location": "Silk Board",
+      "scenario": "Heavy traffic",
+      "duty": "Afternoon",
+      "start": "2025-06-23T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 29.95,
+        "humidity_percent": 53.7
+      }
+    },
+    {
+      "flight_id": "flight_024",
+      "mission": "Hesaraghatta afternoon patrol",
+      "location": "Hesaraghatta",
+      "scenario": "Agricultural",
+      "duty": "Afternoon",
+      "start": "2025-06-24T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 27.43,
+        "humidity_percent": 56.49
+      }
+    },
+    {
+      "flight_id": "flight_025",
+      "mission": "Cubbon Park afternoon patrol",
+      "location": "Cubbon Park",
+      "scenario": "Urban park",
+      "duty": "Afternoon",
+      "start": "2025-06-25T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 29.32,
+        "humidity_percent": 54.17
+      }
+    },
+    {
+      "flight_id": "flight_026",
+      "mission": "Indiranagar evening patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Evening",
+      "start": "2025-06-26T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 27.38,
+        "humidity_percent": 56.58
+      }
+    },
+    {
+      "flight_id": "flight_027",
+      "mission": "Peenya evening patrol",
+      "location": "Peenya",
+      "scenario": "Industrial",
+      "duty": "Evening",
+      "start": "2025-06-27T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 27.36,
+        "humidity_percent": 56.56
+      }
+    },
+    {
+      "flight_id": "flight_028",
+      "mission": "Silk Board evening patrol",
+      "location": "Silk Board",
+      "scenario": "Heavy traffic",
+      "duty": "Evening",
+      "start": "2025-06-28T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 25.68,
+        "humidity_percent": 58.24
+      }
+    },
+    {
+      "flight_id": "flight_029",
+      "mission": "Hesaraghatta evening patrol",
+      "location": "Hesaraghatta",
+      "scenario": "Agricultural",
+      "duty": "Evening",
+      "start": "2025-06-29T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 21.49,
+        "humidity_percent": 63.17
+      }
+    },
+    {
+      "flight_id": "flight_030",
+      "mission": "Cubbon Park evening patrol",
+      "location": "Cubbon Park",
+      "scenario": "Urban park",
+      "duty": "Evening",
+      "start": "2025-06-30T12:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 22.01,
+        "humidity_percent": 62.56
+      }
+    },
+    {
+      "flight_id": "flight_031",
+      "mission": "Indiranagar morning patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Morning",
+      "start": "2025-07-01T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 23.32,
+        "humidity_percent": 60.88
+      }
+    },
+    {
+      "flight_id": "flight_032",
+      "mission": "Peenya morning patrol",
+      "location": "Peenya",
+      "scenario": "Industrial",
+      "duty": "Morning",
+      "start": "2025-07-02T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 21.41,
+        "humidity_percent": 63.26
+      }
+    },
+    {
+      "flight_id": "flight_033",
+      "mission": "Silk Board morning patrol",
+      "location": "Silk Board",
+      "scenario": "Heavy traffic",
+      "duty": "Morning",
+      "start": "2025-07-03T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 22.9,
+        "humidity_percent": 61.56
+      }
+    },
+    {
+      "flight_id": "flight_034",
+      "mission": "Hesaraghatta morning patrol",
+      "location": "Hesaraghatta",
+      "scenario": "Agricultural",
+      "duty": "Morning",
+      "start": "2025-07-04T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": true,
+      "conditions": {
+        "temperature_c": 23.51,
+        "humidity_percent": 60.67
+      }
+    },
+    {
+      "flight_id": "flight_035",
+      "mission": "Cubbon Park morning patrol",
+      "location": "Cubbon Park",
+      "scenario": "Urban park",
+      "duty": "Morning",
+      "start": "2025-07-05T01:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 21.37,
+        "humidity_percent": 63.31
+      }
+    },
+    {
+      "flight_id": "flight_036",
+      "mission": "Indiranagar afternoon patrol",
+      "location": "Indiranagar",
+      "scenario": "Residential",
+      "duty": "Afternoon",
+      "start": "2025-07-06T07:30:00+00:00",
+      "duration_seconds": 9990,
+      "simulated_pollution_event": false,
+      "conditions": {
+        "temperature_c": 31.82,
+        "humidity_percent": 51.56
+      }
+    }
+  ]
+}
