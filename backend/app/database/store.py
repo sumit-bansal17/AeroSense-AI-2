@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[3]
 load_dotenv(ROOT / ".env")
 (ROOT / "data").mkdir(exist_ok=True)
 URL = os.getenv("DATABASE_URL", f"sqlite:///{(ROOT / 'data' / 'aerosense.sqlite3').as_posix()}")
+if URL.startswith("postgres://"):
+    URL = "postgresql+psycopg://" + URL.removeprefix("postgres://")
+elif URL.startswith("postgresql://"):
+    URL = "postgresql+psycopg://" + URL.removeprefix("postgresql://")
 engine = create_engine(URL, connect_args={"check_same_thread": False} if URL.startswith("sqlite") else {})
 if URL.startswith("sqlite"):
     @event.listens_for(engine, "connect")

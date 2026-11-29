@@ -1,6 +1,8 @@
 import axios from 'axios'
 
-export const base = import.meta.env.VITE_API_URL || '/api/v1'
+const configuredBase = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
+const apiBase = configuredBase?.replace(/\/api\/v1$/i, '')
+export const base = apiBase ? `${apiBase}/api/v1` : '/api/v1'
 export const api = axios.create({ baseURL: base, paramsSerializer: { indexes: null } })
 export const get = (path, params, signal) => api.get(path, { params, signal }).then(r => r.data)
 export const errorText = error => typeof error?.response?.data?.detail === 'string'
