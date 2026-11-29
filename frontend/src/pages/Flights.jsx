@@ -4,6 +4,12 @@ import { DownloadLink, Field, MissionTable, Notice, Panel, State, Statistics } f
 import { api, date, errorText, fileForm, number } from '../services/api'
 import { useRequest } from '../hooks/useRequest'
 
+const sampleFlights = [
+  { file: 'indiranagar.csv', location: 'Indiranagar' },
+  { file: 'peenya.csv', location: 'Peenya' },
+  { file: 'silk-board.csv', location: 'Silk Board' },
+]
+
 export function Flights() {
   const [file, setFile] = useState()
   const [name, setName] = useState('')
@@ -16,6 +22,7 @@ export function Flights() {
   const [busy, setBusy] = useState(false)
   const [preview, setPreview] = useState()
   const [message, setMessage] = useState()
+  const [sampleMessage, setSampleMessage] = useState()
   const result = useRequest('/flights', { q: filter, location: locationFilter, limit: 12, offset }, revision)
 
   async function submit(importFlight) {
@@ -32,6 +39,25 @@ export function Flights() {
       } else setPreview(data)
     } catch (error) {
       setMessage({ error: true, text: errorText(error) })
+    } finally { setBusy(false) }
+  }
+
+  async function importSample(sample) {
+    setBusy(true)
+    setSampleMessage(undefined)
+    try {
+      const response = await fetch('/samples/' + sample.file)
+      if (!response.ok) throw new Error('Could not load the sample CSV.')
+      const file = new File([await response.blob()], sample.file, { type: 'text/csv' })
+      await api.post('/flights/upload', fileForm(file, {
+        name: sample.location + ' sample patrol', location: sample.location, synthetic: 'true',
+      }))
+      setRevision(n => n + 1)
+      setOffset(0)
+      setSampleMessage({ text: sample.location + ' sample flight added to the archive.' })
+    } catch (error) {
+      setSampleMessage({ error: true, text: error.response?.status === 409
+        ? 'This sample flight is already in the archive.' : errorText(error) })
     } finally { setBusy(false) }
   }
 
@@ -62,7 +88,7 @@ export function Flights() {
         <button disabled={!preview || !!preview.duplicate || busy} onClick={() => submit(true)}>Import flight</button>
       </div>
       {busy && <Notice>Processing request…</Notice>}
-      {message && <Notice error={message.error}>{message.text}</Notice>}
+      {sampleMessage && <Notice error={sampleMessage.error}>{sampleMessage.text}</Notice>}
       {preview && <>
         <Notice error={Boolean(preview.duplicate)}>{preview.duplicate
           ? 'An identical CSV already exists.' : number(preview.valid_rows, 0) + ' valid rows · ' + preview.outliers + ' flagged outliers'}</Notice>
@@ -72,6 +98,15 @@ export function Flights() {
             <td>{number(row.latitude, 6)}</td><td>{number(row.longitude, 6)}</td>
             <td>{number(row.temperature, 2)}</td><td>{number(row.mq135, 2)}</td></tr>)}</tbody></table></div>
       </>}
+    </Panel>
+    <Panel title="Try sample flights" description="Import synthetic telemetry samples to explore the dashboard, or download a CSV to inspect its data.">
+      <div className="actions">
+        {sampleFlights.map(sample => <div className="actions compact" key={sample.file}>
+          <button disabled={busy} onClick={() => importSample(sample)}>Import {sample.location}</button>
+          <a className="button secondary" href={'/samples/' + sample.file} download>Download CSV</a>
+        </div>)}
+      </div>
+      {message && <Notice error={message.error}>{message.text}</Notice>}
     </Panel>
     <Panel title="Flight archive">
       <div className="controls">
