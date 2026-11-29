@@ -179,14 +179,29 @@ def analytics(db: DB, ids: FlightIds, sensor: str = "mq135",
 @router.get("/gps/combined")
 def routes(db: DB, ids: FlightIds, sensor: str = "mq135"):
     validate_sensor(sensor)
+    keys = list(dict.fromkeys(ids))
+    flights = {flight.id: flight for flight in db.scalars(select(Flight).where(Flight.id.in_(keys)))}
+    for key in keys:
+        if key not in flights:
+            find(db, Flight, key)
     config = db.get(AlertConfiguration, sensor)
+    column = getattr(SensorReading, sensor)
+    rows = db.execute(select(SensorReading.flight_id, SensorReading.timestamp,
+                             SensorReading.latitude, SensorReading.longitude,
+                             column.label(sensor))
+                      .where(SensorReading.flight_id.in_(keys))
+                      .order_by(SensorReading.flight_id, SensorReading.timestamp)).mappings().all()
+    frame = pd.DataFrame.from_records([dict(row) for row in rows],
+                                      columns=["flight_id", "timestamp", "latitude", "longitude", sensor])
+    grouped = {key: group.drop(columns="flight_id") for key, group in frame.groupby("flight_id", sort=False)}
     result = []
-    for key in dict.fromkeys(ids):
-        flight = find(db, Flight, key)
-        frame = frame_for(db, key).drop(columns=["id"])
-        hotspots = frame[frame[sensor] >= config.warning].copy() if config else frame.iloc[:0].copy()
+    for key in keys:
+        flight = flights[key]
+        mission = grouped.get(key, pd.DataFrame(columns=["timestamp", "latitude", "longitude", sensor]))
+        hotspots = mission[mission[sensor] >= config.warning].copy() if config else mission.iloc[:0].copy()
         hotspots["level"] = ["critical" if v >= config.critical else "warning" for v in hotspots[sensor]]
-        result.append({"id": key, "name": flight.name, "route": records(decimate(frame, 350)),
+        route = decimate(mission[["timestamp", "latitude", "longitude", sensor]], 180)
+        result.append({"id": key, "name": flight.name, "route": records(route),
                        "hotspots": records(hotspots.nlargest(20, sensor))})
     return result
 
