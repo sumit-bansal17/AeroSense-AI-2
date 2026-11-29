@@ -76,11 +76,19 @@ function MapView({ groups, sensor }) {
 export default function FlightMap() {
   const [ids, setIds] = useState([])
   const [sensor, setSensor] = useState('mq135')
+  const missions = useRequest('/flights', { limit: 1000 })
   const configs = useRequest('/alerts/configs')
   const result = useRequest(ids.length ? '/gps/combined' : null, { ids, sensor })
   return <Panel title="Flight routes" description="Arrows show flight direction. Amber marks warnings and red marks critical readings.">
     <div className="controls"><MultiPicker value={ids} onChange={setIds}/>
       <SensorPicker value={sensor} onChange={setSensor} choices={configs.data?.map(c => c.sensor) || ['mq135']}/></div>
+    <div className="actions">
+      <button className="secondary" disabled={!missions.data?.items.length}
+        onClick={() => setIds(missions.data.items.map(flight => flight.id))}>Show all missions</button>
+      <button className="secondary" disabled={!ids.length} onClick={() => setIds([])}>Clear selection</button>
+      {missions.loading && <span>Loading missions…</span>}
+      {missions.error && <Notice error>{missions.error}</Notice>}
+    </div>
     {ids.length ? <State result={result}>{groups => <MapView groups={groups} sensor={sensor}/>}</State>
       : <Notice>Select missions to display their routes.</Notice>}
   </Panel>
